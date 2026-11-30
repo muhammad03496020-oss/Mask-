@@ -1,0 +1,32 @@
+name: mask_studio
+description: Mask Studio - video/photo masks aur transparent PNG export.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  video_player: ^2.8.0
+  image_picker: ^1.0.7
+  video_thumbnail: ^0.5.3
+  path_provider: ^2.1.2
+  gal: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+
+# Apna icon assets/icon/icon.png (1024x1024) mein rakh dein
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/icon/icon.png"
