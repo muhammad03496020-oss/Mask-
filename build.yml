@@ -1,0 +1,46 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code download
+        uses: actions/checkout@v4
+
+      - name: Java setup
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Flutter setup
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # android folder khud ban jata hai, aapko banana nahi parta
+      - name: Android project generate
+        run: flutter create --platforms=android --project-name mask_studio .
+
+      - name: Packages install
+        run: flutter pub get
+
+      # Icon sirf tab lagega jab assets/icon/icon.png maujood ho
+      - name: App icon generate
+        if: ${{ hashFiles('assets/icon/icon.png') != '' }}
+        run: dart run flutter_launcher_icons
+
+      - name: Release APK build
+        run: flutter build apk --release
+
+      - name: APK upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: mask-studio-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
