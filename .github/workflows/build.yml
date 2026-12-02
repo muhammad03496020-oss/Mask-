@@ -66,6 +66,18 @@ jobs:
           GRADLE
           cat "$DIR/build.gradle"
 
+      # Gallery save ke liye permission, app ka naam, aur aapka icon
+      - name: Android settings and icon
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          sed -i '0,/<application/s|<application|<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>\n    <application|' "$MANIFEST"
+          sed -i 's|android:label="[^"]*"|android:label="Mask Studio"|' "$MANIFEST"
+          if [ -f icon.png ]; then
+            mkdir -p assets/icon
+            cp icon.png assets/icon/icon.png
+          fi
+          grep -n "uses-permission\|android:label" "$MANIFEST"
+
       # Android Lint check crash ho raha tha. Release APK ke liye ye zaroori nahi,
       # is liye gradle ko bata dete hain ke lint tasks skip kare.
       - name: Lint skip
