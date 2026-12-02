@@ -333,7 +333,11 @@ class _EditorPageState extends State<EditorPage> {
       final file = File(
           '${dir.path}/mask_${DateTime.now().millisecondsSinceEpoch}.png');
       await file.writeAsBytes(png);
-      await Gal.requestAccess();
+      final granted = await Gal.requestAccess();
+      if (!granted) {
+        throw 'Gallery permission nahi mili. Phone Settings > Apps > '
+            'Mask Studio > Permissions mein Storage allow karein.';
+      }
       await Gal.putImage(file.path);
       _toast('PNG gallery mein save ho gayi (${img.width}x${img.height})');
     } catch (e) {
@@ -349,6 +353,17 @@ class _EditorPageState extends State<EditorPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 6),
+          child: Text(
+            'CREATED BY MUHAMMAD ALI',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                fontSize: 11, letterSpacing: 2, color: Colors.white54),
+          ),
+        ),
+      ),
       appBar: AppBar(title: const Text('Mask Studio'), actions: [
         IconButton(
             onPressed: pickMedia, icon: const Icon(Icons.video_library)),
